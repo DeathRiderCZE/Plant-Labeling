@@ -35,7 +35,7 @@ npm run lint
 
 Canopy exports one `<point-cloud>.annotations.json` file next to each PCD. The JSON follows the Segments.ai point-cloud segmentation layout with `format_version: "0.1"`, an `annotations` object list, and a `point_annotations` array in the exact source-point order. Object ID `0` means unlabeled.
 
-The optional `canopy` extension stores class metadata and the plant â†’ part hierarchy. Each part references the Segments.ai annotation object that owns its points. Import accepts the same format and rejects files whose `point_annotations` length does not match the authoritative point count declared by the PCD.
+The optional `canopy` extension stores class metadata and the plant → part hierarchy. Each part references the Segments.ai annotation object that owns its points. Import accepts the same format and rejects files whose `point_annotations` length does not match the authoritative point count declared by the PCD.
 
 To import paired data, upload or drop a PCD together with a JSON file that shares its base name, for example `plant_014.pcd` and `plant_014.annotations.json`. Dataset and folder downloads preserve the folder tree and include both files for every point cloud.
 
@@ -45,4 +45,3 @@ To import paired data, upload or drop a PCD together with a JSON file that share
 - [Architecture](docs/architecture.md)
 - [Delivery plan](docs/project-plan.md)
 - [AI development instructions](AGENTS.md)
-

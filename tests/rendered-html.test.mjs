@@ -1,0 +1,157 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+test("defines the Canopy labeling workspace", async () => {
+  const [component, layout] = await Promise.all([
+    readFile(new URL("../app/PointCloudStudio.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+  ]);
+  assert.match(layout, /Canopy — Collaborative point-cloud labeling/);
+  assert.match(component, /CANOPY/);
+  assert.match(component, /Manage labels/);
+  assert.match(component, /name: "None"/);
+  assert.match(component, /name: "Leaf"/);
+  assert.match(component, /name: "Stem"/);
+  assert.match(component, /name: "Root"/);
+  assert.match(component, /name: "Petiole"/);
+  assert.match(component, /Controls/);
+  assert.match(component, /Tools/);
+  assert.doesNotMatch(component, /ACTIVE LABEL|PLANT TISSUE|Wheel to zoom|>RGB</i);
+});
+
+test("keeps the revised interaction model in source", async () => {
+  const [component, css, migration, resetMigration, instructions] = await Promise.all([
+    readFile(new URL("../app/PointCloudStudio.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+    readFile(new URL("../drizzle/0001_flat_default_labels.sql", import.meta.url), "utf8"),
+    readFile(new URL("../drizzle/0002_reset_demo_annotations.sql", import.meta.url), "utf8"),
+    readFile(new URL("../AGENTS.md", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(component, /pointInPolygon/);
+  assert.match(component, /commitIndices/);
+  assert.match(component, />Tool settings</);
+  assert.doesNotMatch(component, /Create a tool preset|TOOL LAB/);
+  assert.doesNotMatch(component, /LOCAL HISTORY|Unsaved editing steps/);
+  assert.match(component, /compact-history-row/);
+  assert.doesNotMatch(component, /toolbar-version-menu|Cloud versions/);
+  assert.match(component, /tool-settings-panel/);
+  assert.doesNotMatch(component, /className="cloud-versions-box"/);
+  assert.match(component, /sharedHistorySessions/);
+  assert.doesNotMatch(component, /Point cloud hidden|visibility-toggle/);
+  assert.match(component, /Upload folder/);
+  assert.match(component, /Region growth/);
+  assert.match(component, /SelectionOperation/);
+  assert.match(component, /regionGrow/);
+  assert.match(component, /createRegionGrowthIndex/);
+  assert.match(component, /lassoChangedIndices/);
+  assert.match(component, /folderInputRef/);
+  assert.match(component, /const project =/);
+  assert.match(component, /cameraDistance \/ Math\.max/);
+  assert.match(component, /axisOrigin/);
+  assert.match(component, /workspaceCacheRef/);
+  assert.match(component, /cancelSelection/);
+  assert.match(component, /brush-cursor/);
+  assert.match(component, /Upload PCD file/);
+  assert.match(component, /const buffer = await file\.arrayBuffer\(\);/);
+  assert.match(component, /inspectPcdHeader\(buffer\)/);
+  assert.match(component, /parsePcd\(buffer\)/);
+  assert.match(component, /createZip/);
+  assert.doesNotMatch(component, /createTar/);
+  assert.match(component, /TOOL PRESETS/);
+  assert.match(component, /drag to reorder/);
+  assert.match(component, /Save changes/);
+  assert.match(component, /future/);
+  assert.match(component, /event\.ctrlKey \|\| event\.metaKey/);
+  assert.match(component, /startRenaming/);
+  assert.match(component, /new folder \(\$\{suffix\}\)/);
+  assert.match(component, /Reset defaults/);
+  assert.match(component, />Type</);
+  assert.match(component, /Use surface normals/);
+  assert.doesNotMatch(component, /Hardness|Stroke depth|POINT LABEL RATIO/);
+  assert.match(component, /Sampling distance/);
+  assert.match(component, /highlightUnlabeled/);
+  assert.match(component, /Highlight unlabeled/);
+  assert.match(component, /Smooth growth/);
+  assert.doesNotMatch(component, /<span>VIEW<\/span><small>Z UP<\/small>/);
+  assert.match(component, /Continue from here/);
+  assert.match(component, /selectionUndoRef/);
+  assert.match(component, /restoreHistoricalSelectionStep/);
+  assert.match(component, /selectionStepCursor/);
+  assert.match(component, /event\.code/);
+  assert.doesNotMatch(component, /Center inspected point/);
+  assert.match(component, /rightClickPivot/);
+  assert.match(component, /Edit unlabeled only/);
+  assert.match(component, /boxShape === "ellipse"/);
+  assert.match(component, /Reset orbit/);
+  assert.match(component, /viewport-controls-guide/);
+  assert.match(component, /Minimum cursor travel between samples/);
+  assert.match(component, /gear-icon/);
+  assert.match(component, /Lens distance/);
+  assert.match(component, /lensDistanceFactor/);
+  assert.doesNotMatch(component, /label-splitter|startLabelPanelResize|startToolPanelResize/);
+  assert.match(component, /User access/);
+  assert.match(component, /Copy preview link/);
+  assert.match(component, /Take back for editing/);
+  assert.match(component, /canTransitionSelectedFilesTo/);
+  assert.match(component, /workflow changes were rejected and were not applied/);
+  assert.doesNotMatch(component, /Google|api\/auth\/google/);
+  assert.doesNotMatch(component, /Press Q–T to switch/);
+  assert.match(component, /top: \{ yaw: 0, pitch: Math\.PI \/ 2 \}/);
+  assert.match(component, /bottom: \{ yaw: 0, pitch: -Math\.PI \/ 2 \}/);
+  assert.match(component, /stripeStart = project/);
+  assert.match(component, /right-annotation-panel/);
+  assert.match(component, />CLASSES</);
+  assert.match(component, /plant-hierarchy-panel/);
+  assert.match(component, /history-panel-toggle/);
+  assert.match(component, /project-manager/);
+  assert.match(component, /type Tool = "inspect" \| "brush" \| "eraser"/);
+  assert.doesNotMatch(component, /className="viewport-annotation-controls"/);
+  assert.match(component, /file-context-menu/);
+  assert.match(component, /Search files and folders/);
+  assert.match(component, /Duplicate/);
+  assert.match(component, /root-drop-zone/);
+  assert.match(component, /Import tool settings from JSON/);
+  assert.match(component, /Reset every tool to the Canopy defaults/);
+  assert.doesNotMatch(component, /saveCurrentToolSettings|save-tool-button/);
+  assert.match(component, /viewport-visibility-controls/);
+  assert.match(component, /controlled-growth-marker/);
+  assert.match(component, /cancelControlledGrowthSeed/);
+  assert.match(component, /showControlledGrowthMarkers/);
+  assert.match(component, /clusterPointCloudPlants\(points, 5\)/);
+  assert.match(component, /automaticallySegmentPlants[\s\S]*?highlightBoundary: true/);
+  assert.match(component, /project-dataset-sidebar/);
+  assert.doesNotMatch(component, /className="brush-readout"/);
+  assert.match(component, /toggleAllPlantBoundaries/);
+  assert.match(component, /Eraser always subtracts from the current selection/);
+  assert.match(component, /activeDatasetFinishedCount/);
+  assert.match(component, /with Canopy open/);
+  assert.match(component, /Hide earlier/);
+  assert.match(component, /trash-folder/);
+  assert.match(component, /Needs revisiting/);
+  assert.doesNotMatch(component, /className="drag-handle"/);
+  assert.match(css, /\.camera-dock/);
+  assert.match(css, /\.point-popover/);
+  assert.match(css, /\.brush-cursor/);
+  assert.match(css, /\.folder-toggle\.open/);
+  assert.match(css, /\.tool-settings-panel/);
+  assert.match(css, /\.file-context-menu/);
+  assert.match(css, /\.rail-splitter/);
+  assert.match(css, /\.panel-splitter/);
+  assert.match(css, /::-webkit-scrollbar-thumb/);
+  assert.match(css, /\.file-filter-panel/);
+  assert.match(css, /\.external-drop-overlay/);
+  assert.match(css, /\.file-status\.needs-revisit/);
+  assert.match(css, /\.unlabeled-highlight-toggle/);
+  assert.match(css, /\.unlabeled-only-toggle/);
+  assert.match(css, /\.box-shape-control/);
+  assert.match(css, /\.history-preview-banner/);
+  assert.match(css, /\.viewport-controls-guide/);
+  assert.match(css, /\.tool-group button > kbd/);
+  assert.match(migration, /'none'.*'None'/s);
+  assert.match(migration, /'petiole'.*'Petiole'/s);
+  assert.match(resetMigration, /DELETE FROM `annotations`/);
+  assert.match(resetMigration, /`version` = 1/);
+  assert.match(instructions, /Keep the editor Z-up/);
+});
